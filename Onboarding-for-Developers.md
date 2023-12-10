@@ -10,6 +10,7 @@ This guide will go cover every step needed to get OpenMarch's development enviro
   - `brew install --cask visual-studio-code`
   - Also not needed if you prefer another IDE, just what this guide is based on.
 - Clone OpenMarch and open it in VSCode
+- MacOS: Make sure that Xcode command line tools are installed.
 
 ### Backend Setup
 - Install [Ruby](https://www.ruby-lang.org/en/documentation/installation/)
