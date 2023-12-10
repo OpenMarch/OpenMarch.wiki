@@ -22,6 +22,7 @@ This guide will go cover every step needed to get OpenMarch's development enviro
 - Open a terminal in the `OpenMarch/backend` directory
 - `$ bundle install` 
   - in the backend dir
+  - install all required gemfiles
 - `$ rails db:create` 
   - create the database
 - `$ rails db:migrate` 
