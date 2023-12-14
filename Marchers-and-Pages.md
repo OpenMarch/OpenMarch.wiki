@@ -118,11 +118,9 @@ import { useMarcherStore } from "../../stores/Store";
 
 export default function FluteComponent() {
     const { marchers, marchersAreLoading } = useMarcherStore!();
-    /*
-        marchers: Marcher[] - an array of all of the marcher objects
-        marchersAreLoading: boolean - whether the marchers are loading from the database
-            (loading usually never takes more than a tenth of a second)
-    */
+    // marchers: Marcher[] - an array of all of the marcher objects
+    // marchersAreLoading: boolean - whether the marchers are loading from the database
+    //    (loading usually never takes more than a tenth of a second)
 
     return(
         <ol>
