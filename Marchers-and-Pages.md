@@ -158,8 +158,11 @@ As all data of marchers, pages, and marcherPages is stored and synchronized in t
 
 ```
 import { updateMarcherPage } from "../../api/api";
+import { useMarcherPageStore } from "../../stores/Store";
 
 ...
+
+const { fetchMarcherPages } = useMarcherPageStore()!;
 marcher_id = 123
 page_id = 32
 
