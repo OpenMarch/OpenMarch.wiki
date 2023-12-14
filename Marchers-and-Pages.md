@@ -111,7 +111,7 @@ When the state of a component changes, React automatically re-renders the compon
 All you need to understand about [Zustand](https://github.com/pmndrs/zustand) is that the "state" of marchers, pages, and marcherPages
 is shared across the entire app. This is all defined in `frontend/src/stores/store.tsx`.
 
-Here is an example - say that you're building a component that displays all of the marchers in the flute section. This is what that would look like.
+Here is an example - say that you're building a component that displays all of the marchers in the flute section.
 ```
 // Import the store
 import { useMarcherStore } from "../../stores/Store";
