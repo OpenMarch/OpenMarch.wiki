@@ -1,5 +1,92 @@
 All data types and schema for OpenMarch can be found in `frontend/src/Interfaces.tsx` and `backend/db/schema.rb`. Marchers, pages, and marcherPages are mirrored in spec from the backend to frontend.
 
+## Accessing and Modifying
+OpenMarch is set up so that the frontend (what you see) and the backend (where the data is stored) is constantly in sync.
+This means that there are particular ways a developer must interact with the data to make sure it is displayed and stored correctly.
+
+### Accessing
+While it may require planning to sync the frontend with the backend, it also requires attention to sync the frontend with itself.
+All marchers, pages, and marcherPages are accessed throughout OpenMarch using global state from [Zustand](https://github.com/pmndrs/zustand).
+If you're unfamiliar with how state in react works, it's not too complicated, ask ChatGPT to explain it.
+
+> The TLDR is data that determines the behavior of a component and how it renders.
+Each component in React can have its own state, which is managed internally by the component.
+When the state of a component changes, React automatically re-renders the component to reflect the updated state.
+
+All you need to understand about [Zustand](https://github.com/pmndrs/zustand) is that the "state" of marchers, pages, and marcherPages
+is shared across the entire app. This is all defined in `frontend/src/stores/store.tsx`.
+
+Here is an example - say that you're building a component that displays all of the marchers in the flute section. This is what that would look like.
+```
+// Import the store
+import { useMarcherStore } from "../../stores/Store";
+
+export default function FluteComponent() {
+    const { marchers, marchersAreLoading } = useMarcherStore!();
+    /*
+        marchers: Marcher[] - an array of all of the marcher objects
+        marchersAreLoading: boolean - whether the marchers are loading from the database
+            (loading usually never takes more than a tenth of a second)
+    */
+
+    return(
+        <ol>
+            {/* Filter out the marchers by "Flute" */}
+            {marchers.filter(marcher => marcher.instrument === "Flute")
+                .map((marcher: Marcher) => {
+                    return <li key={marcher.id}>{marcher.name}</li>
+                })
+            }
+        </ol>
+    )
+}
+```
+
+You do pretty much the same thing for pages with `usePageStore` and marcherPages with `useMarcherPageStore`.
+
+It's important to note - **ALL ITEMS FROM THE STORE ARE READ ONLY** (marchers, pages, and marcherPages that is). You cannot do something like
+
+```
+import { usePageStore } from "../../stores/Store";
+
+export default function BadComponent() {
+    const { pages } = useMarcherStore!();
+
+    // This will not actually modify the page's counts in the backend
+    pages[7].counts = 16;
+    .....
+}
+```
+
+This brings up the next topic perfectly.
+
+### Modifying
+As all data of marchers, pages, and marcherPages is stored and synchronized in the backend at all times, all modifications of that data **must** be done through the database via API defined in `frontend/src/api/api.tsx` and `backend/config/routes.rb`.
+
+```
+import { updateMarcherPage } from "../../api/api";
+
+...
+marcher_id = 123
+page_id = 32
+
+const updateMarcherPageFunction = (event: React.FormEvent<HTMLFormElement>) =>
+{
+    event.preventDefault();
+    const form = event.currentTarget;
+    const x = form['x-input-id'].value;
+    const y = form['y-input-id'].value;
+
+    // Refresh pages in the PageStore after making changes
+    updateMarcherPage(marcher_id, page_id, x, y).then(() => fetchMarcherPages());
+ };
+```
+
+Notice the call to `...then(() => fetchMarcherPages())`. This basically says to wait until the marcherPage has finished updating and then fetch the marcherPages.
+This is how the frontend stays in sync with the backend.
+
+Whenever a marcher, page, or marcherPage is modified, the changes **must** go through the API and `fetch_{marchers/pages/marcherPages}` **must** be called afterwards. (It also must be used in a `then` block or after `await` as the update functions are asynchronous)
+
 ## `id` vs `id_for_html`
 Each `marcher`, `page`, and `marcher_page` has both an `id` and an `id_for_html`.
 
