@@ -163,8 +163,8 @@ import { useMarcherPageStore } from "../../stores/Store";
 ...
 
 const { fetchMarcherPages } = useMarcherPageStore()!;
-marcher_id = 123
-page_id = 32
+const marcher_id = 123
+const page_id = 32
 
 const updateMarcherPageFunction = (event: React.FormEvent<HTMLFormElement>) =>
 {
