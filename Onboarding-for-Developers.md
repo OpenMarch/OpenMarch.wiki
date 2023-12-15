@@ -10,6 +10,22 @@ This guide will go cover every step needed to get OpenMarch's development enviro
 - Clone OpenMarch and open it in VSCode
 - MacOS: Make sure that Xcode command line tools are installed.
 
+## Initializing the OpenMarch dev environment
+Assuming you have [Ruby on Rails](https://guides.rubyonrails.org/v5.0/getting_started.html) installed and [Node Package Manager](https://docs.npmjs.com/cli/v8/commands/npm-install) installed - 
+
+```
+$ npm run init-openmarch 
+```
+
+Then run `npm start` to start the electron environment, or `npm run browser` if you want to run it in a browser. 
+```
+$ npm start 
+(or)
+$ npm run browser 
+```
+
+Or, can follow the steps below. This can help if you want to see exactly what the `init-openmarch` script is doing, need to install rails/npm, or would like to run separate terminals for the front and back end.
+
 ### Backend Setup
 - Install [Ruby](https://www.ruby-lang.org/en/documentation/installation/)
   - You may already have it. `ruby -v` to check.
