@@ -19,6 +19,8 @@ $ npm run init-openmarch
 ```
 
 Then run `$ npm start` or `$ npm run dev` yo start the browser environment, or `$ npm run electron-build` to run the electron environment. 
+
+**Note -** you can always look in `package.json` in the root directory for scripts and what they do. 
 ```
 (Browser environment)
 $ npm start 
@@ -30,8 +32,6 @@ $ npm run dev
 (Electron environment)
 $ npm run electron-build
 ```
-
-**Note -** you can always look in `package.json` in the root directory for scripts and what they do. 
 
 Or, can follow the steps below. This can help if you want to see exactly what the `init-openmarch` script is doing, need to install rails/npm, or would like to run separate terminals for the front and back end.
 
