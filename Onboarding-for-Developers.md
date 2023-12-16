@@ -31,6 +31,8 @@ $ npm run dev
 $ npm run electron-build
 ```
 
+**Note -** you can always look in `package.json` in the root directory for scripts and what they do. 
+
 Or, can follow the steps below. This can help if you want to see exactly what the `init-openmarch` script is doing, need to install rails/npm, or would like to run separate terminals for the front and back end.
 
 ### Backend Setup
