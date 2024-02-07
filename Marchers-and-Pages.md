@@ -181,4 +181,6 @@ const updateMarcherPageFunction = (event: React.FormEvent<HTMLFormElement>) =>
 Notice the call to `...then(() => fetchMarcherPages())`. This basically says to wait until the marcherPage has finished updating and then fetch the marcherPages.
 This is how the frontend stays in sync with the backend.
 
-Whenever a marcher, page, or marcherPage is modified, the changes **must** go through the API and `fetch_{marchers/pages/marcherPages}` **must** be called afterwards. (It also must be used in a `then` block or after `await` as the update functions are asynchronous)
+Whenever a marcher, page, or marcherPage is modified, the changes **must** go through the API and `fetch_{marchers/pages/marcherPages}` **must** be called in a `.then({})` block or after `await`. Failing to do so will result in the application be de-synchronized with the backend. 
+
+(Note, fetchMarcherPages will be changing soon to be more specific.ather than just fetching all of them (which can get very slow). Likely, OpenMarch will have a 3-page cache were the the current, previous, and next page are fetched and loaded on each call to fetch. 
