@@ -6,4 +6,4 @@ Let me know if there's something you think would be valuable to add here or have
 ## Development
 
 - [Onboarding for developers](https://github.com/AlexDumo/OpenMarch/wiki/Onboarding-for-Developers)
-- [Marchers, Pages, and MarcherPages](https://github.com/AlexDumo/OpenMarch/wiki/Marchers-and-Pages)
+- [Marchers, Pages, and MarcherPages](https://github.com/AlexDumo/OpenMarch/wiki/Marchers,-Pages,-and-MarcherPages)
