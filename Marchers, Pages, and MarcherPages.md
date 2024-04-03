@@ -11,9 +11,7 @@ OpenMarch's editable state revolves around three main objects:
   - The combination of the two. It holds the _x_ and _y_ coordinates for each Marcher/Page pair.
   - Each `Marcher`/`Page` combination has its own `MarcherPage`. If there are 12 marchers and 10 pages, then there are 120 marcherPages.
 
-## Commonalities between all of these objects
-
-### Global State and Stores
+## Global State and Stores
 
 OpenMarch is set up so that the frontend (what you see) and the backend (where the data is stored) is constantly in sync.
 This means that there are particular ways a developer must interact with the data to make sure it is displayed correctly, stored correctly, and never out of sync.
@@ -27,7 +25,7 @@ When the state of a component changes, React automatically re-renders the compon
 
 The only thing you need to understand about Zustand is that the state of Marchers, Pages, and MarcherPages are shared across the entire app via Zustand stores (so they're easy to access and we don't need to pass them down as prop arguments).
 
-### Accessing
+## Accessing
 
 We can access (or read) the current marchers in two different ways.
 
@@ -79,7 +77,7 @@ export const useMarcherStore = create<MarcherStoreInterface>(marcherStoreCreator
 
 What's going on here? This is a Zustand store with two properties - `marchers` and `fetchMarchers()`. `marchers` is simply an array of marchers (`Marcher[]`) which is what we will use if we want to access the stateful Marchers. `fetchMarchers()` is a function (`Promise<void>`) that gets the marchers from the database, sorts them, and then updates the state. `fetchMarchers()` is only used to update the state and does not return the list of marchers it gets.
 
-#### Accessing Example
+### Accessing Example
 
 Maybe you're following along, maybe you aren't. Let's try an example! Say we want to get all of the marchers that are in the tuba section. First, let's create a component that lists all the marchers.
 
@@ -135,7 +133,7 @@ Don't be too intimidated though!
 We've all looked at React code after taking a Java/Python class and said "what the heck is even happening?"
 Mess around, break things, and learn.
 
-### Modifying
+## Modifying
 
 Modify Marchers, Pages, and MarcherPages is actually quite easy.
 There's a handful of functions that need to be called in order to send the updated objects to the database and ensure the rest of the app gets those updates. But, I've packaged all of that to be inside the `Marcher.ts`, `Page.ts`, and `MarcherPage.ts` classes. (you're welcome)
@@ -143,7 +141,7 @@ There's a handful of functions that need to be called in order to send the updat
 Each class has a function like `updatePages(modifiedPages: ModifiedPagesArgs[])` that takes a list of arguments to update the database with.
 This function will automatically call `fetchPages()` that will ensure that the stores containing the global state get updated.
 
-#### Modifying Example
+### Modifying Example
 
 Let's continue with the `<TubaComponent />`.
 We're going to make two buttons, one that capitalizes the all of the letters in the name, and one that makes them all lower case.
@@ -320,7 +318,7 @@ export default function MarcherList() {
 
 Earth shattering.
 
-### Conclusion
+## Conclusion
 
 I know this tutorial was super simple, but this is really the roots of doing anything in OpenMarch!
 I hope to have more details on the Canvas and CanvasMarchers (which is how we edit marcher coordinates using the field GUI).
