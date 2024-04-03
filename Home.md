@@ -1,7 +1,9 @@
-Welcome to the OpenMarch wiki!
+# OpenMarch Wiki
 
-# Development
+Doing my best to keep documentation as up-to-date as possible.
+Let me know if there's something you think would be valuable to add here or have any questions!
+
+## Development
 
 - [Onboarding for developers](https://github.com/AlexDumo/OpenMarch/wiki/Onboarding-for-Developers)
-- [Marchers and Pages](https://github.com/AlexDumo/OpenMarch/wiki/Marchers-and-Pages)
-- [The Field Canvas](https://github.com/AlexDumo/OpenMarch/wiki/The-Field-Canvas)
+- [Marchers, Pages, and MarcherPages](https://github.com/AlexDumo/OpenMarch/wiki/Marchers-and-Pages)
