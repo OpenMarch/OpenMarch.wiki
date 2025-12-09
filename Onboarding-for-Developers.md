@@ -117,8 +117,6 @@ These steps are the same whether you're helping us with the desktop app or websi
 
    - More commands at - <https://openmarch.com/developers/codebase/>
 
-Please don't hesitate to reach out on Discord if you are having issues. I have heard that windows and Linux users especially run into some friction. I'd love to update this guide with more info for them
-
 On my monitor, I have a sticky note that says "We choose to do the other things, not because they are easy, but _because they are hard_.
 Web dev isn't easy when you start. It's confusing, it's messy, and it's not like your Java coding assignments from freshman year.
 You dive into it, you get annoyed at it, and eventually pick it up.
